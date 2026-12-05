@@ -8,7 +8,7 @@ block content
 
   main.c-main
     section.c-hero
-      +picture("hero", "Woman holding Nothing Phone (1)", "c-hero__bg", true, 1920, 1080, true)
+      +picture("hero", "Woman holding Nothing Phone (1)", "c-hero__bg", true, 1920, 1080, "full")
       .o-container.c-hero__inner
         h1.c-hero__title
           | Bring joy back
@@ -39,7 +39,7 @@ block content
               .c-category__gallery
                 each img in category.images
                   .c-category__photo-wrap
-                    +picture(img.name, img.alt, "c-category__photo", false, 800, 400)
+                    +picture(img.name, img.alt, "c-category__photo", false, 800, 400, "category")
               h3.c-category__title= category.title
         .c-categories__action
           a.c-button.c-button--primary(href="#contact-us") View all

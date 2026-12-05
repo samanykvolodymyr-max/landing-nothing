@@ -1,7 +1,7 @@
-mixin picture(name, alt, className = "", eager = false, width = 800, height = 800, isFullWidth = false)
-  - const widths = isFullWidth ? [400, 800, 1280, 1920, 2560] : [400, 800]
-  - const sizesAttr = isFullWidth ? "100vw" : "(max-width: 743px) 100vw, (max-width: 1259px) 50vw, 400px"
-  - const fallbackWidth = isFullWidth ? 1920 : 800
+mixin picture(name, alt, className = "", eager = false, width = 800, height = 800, mode = "card")
+  - const widths = mode === "full" ? [400, 800, 1280, 1920, 2560] : [400, 800]
+  - const sizesAttr = mode === "full" ? "100vw" : mode === "category" ? "(min-width: 1260px) 672px, (min-width: 744px) 66vw, 50vw" : "(max-width: 743px) 100vw, (max-width: 1259px) 50vw, 400px"
+  - const fallbackWidth = mode === "full" ? 1920 : 800
   picture
     source(
       type="image/avif",
