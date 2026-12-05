@@ -3,7 +3,7 @@
 **Варіант 2:** Макет *Nothing* (`v2 Nothing`), методологія організації стилів — **BEM + ITCSS**.
 
 - **Макет у Figma:** [Nothing (v2 Nothing)](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6802-139)
-- **Демо (GitHub Pages):** `https://<username>.github.io/landing-nothing/`
+- **Демо (GitHub Pages):** `https://samanykvolodymyr-max.github.io/landing-nothing/`
 
 ## Команди запуску
 
@@ -50,20 +50,6 @@ npm run optimize:images # генерація AVIF, WebP та fallback JPEG (400w
 - **Mobile (320px):** 2 колонки, gutter `20px`, поля `20px`.
 - **Tablet (744px):** 6 колонок, gutter `24px`, поля `72px`.
 - **Desktop (1260px+):** 12 колонок, gutter `24px`, поля `120px`, максимальна ширина контенту `1020px`.
-
-## Перевірка якості (скріншоти)
-
-### PerfectPixel (320px / 744px / 1260px)
-- [ ] Додати скріншот накладання 320px
-- [ ] Додати скріншот накладання 744px
-- [ ] Додати скріншот накладання 1260px
-
-### W3C Markup Validator
-- [ ] Додати скріншот перевірки (0 помилок)
-
-### PageSpeed Insights (Mobile & Desktop)
-- [ ] Додати скріншот Mobile (90–100)
-- [ ] Додати скріншот Desktop (90–100)
 
 ## Validation & Quality Assurance
 

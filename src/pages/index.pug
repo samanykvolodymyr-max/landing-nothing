@@ -3,13 +3,12 @@ include ../mixins/picture.pug
 include ../mixins/icons.pug
 
 block content
-  input#menu-toggle.c-page__menu-state.u-visually-hidden(type="checkbox", aria-hidden="true")
   include ../includes/header.pug
   include ../includes/menu.pug
 
   main.c-main
     section.c-hero
-      +picture("hero", "Woman holding Nothing Phone (1)", "c-hero__bg", true, 1260, 720)
+      +picture("hero", "Woman holding Nothing Phone (1)", "c-hero__bg", true, 1920, 1080, true)
       .o-container.c-hero__inner
         h1.c-hero__title
           | Bring joy back
@@ -46,7 +45,15 @@ block content
           a.c-button.c-button--primary(href="#contact-us") View all
 
     .c-banner
-      +picture("banner-about", "Nothing Phone hardware detail", "c-banner__img", false, 1260, 460)
+      +picture(
+        "banner-about",
+        "Nothing Phone hardware detail",
+        "c-banner__img",
+        false,
+        1920,
+        700,
+        true,
+      )
 
     section#about-us.c-about
       .o-container.c-about__grid

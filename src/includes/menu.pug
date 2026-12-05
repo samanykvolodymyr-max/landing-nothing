@@ -8,8 +8,7 @@ aside#menu.c-menu(aria-label="Mobile navigation menu")
           width="172",
           height="24"
         )
-      label.c-menu__close(for="menu-toggle", tabindex="0")
-        span.u-visually-hidden Close menu
+      a.c-menu__close(href="#", aria-label="Close menu")
         +icon-close("c-menu__icon")
     nav.c-menu__nav(aria-label="Primary navigation")
       ul.c-menu__list

@@ -7,14 +7,8 @@
   font-family: $font-mono;
   overflow-x: hidden;
 
-  &:has(.c-page__menu-state:checked) {
+  &:has(.c-menu:target) {
     overflow: hidden;
-  }
-
-  &__menu-state:checked ~ .c-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
   }
 }
 

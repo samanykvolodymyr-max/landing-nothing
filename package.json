@@ -11,7 +11,8 @@
     "format": "prettier --write \"src/**/*.{pug,scss,js}\"",
     "prepare": "husky",
     "optimize:images": "node scripts/optimize-images.js",
-    "postbuild": "node scripts/rename-index.mjs"
+    "postbuild": "node scripts/rename-index.mjs",
+    "lint": "stylelint \"src/styles/**/*.scss\" && prettier --check \"src/**/*.{pug,scss,js}\""
   },
   "browserslist": [
     "> 0.5%",

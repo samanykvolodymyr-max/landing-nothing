@@ -9,6 +9,9 @@ const readData = () => JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 
 export default {
   base: '/landing-nothing/',
+  build: {
+    assetsInlineLimit: 0
+  },
   plugins: [
     {
       name: 'pug-dev-server',

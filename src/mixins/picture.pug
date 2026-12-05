@@ -1,20 +1,23 @@
-mixin picture(name, alt, className = "", eager = false, width = 800, height = 800)
+mixin picture(name, alt, className = "", eager = false, width = 800, height = 800, isFullWidth = false)
+  - const widths = isFullWidth ? [400, 800, 1280, 1920, 2560] : [400, 800]
+  - const sizesAttr = isFullWidth ? "100vw" : "(max-width: 743px) 100vw, (max-width: 1259px) 50vw, 400px"
+  - const fallbackWidth = isFullWidth ? 1920 : 800
   picture
     source(
       type="image/avif",
-      srcset=`/src/assets/images/${name}-400.avif 400w, /src/assets/images/${name}-800.avif 800w`,
-      sizes="(max-width: 743px) 100vw, (max-width: 1259px) 50vw, 800px"
+      srcset=widths.map((w) => `/src/assets/images/${name}-${w}.avif ${w}w`).join(", "),
+      sizes=sizesAttr
     )
     source(
       type="image/webp",
-      srcset=`/src/assets/images/${name}-400.webp 400w, /src/assets/images/${name}-800.webp 800w`,
-      sizes="(max-width: 743px) 100vw, (max-width: 1259px) 50vw, 800px"
+      srcset=widths.map((w) => `/src/assets/images/${name}-${w}.webp ${w}w`).join(", "),
+      sizes=sizesAttr
     )
     img(
       class=className,
-      src=`/src/assets/images/${name}-800.jpg`,
-      srcset=`/src/assets/images/${name}-400.jpg 400w, /src/assets/images/${name}-800.jpg 800w`,
-      sizes="(max-width: 743px) 100vw, (max-width: 1259px) 50vw, 800px",
+      src=`/src/assets/images/${name}-${fallbackWidth}.jpg`,
+      srcset=widths.map((w) => `/src/assets/images/${name}-${w}.jpg ${w}w`).join(", "),
+      sizes=sizesAttr,
       alt=alt,
       width=width,
       height=height,
