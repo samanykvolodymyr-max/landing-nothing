@@ -1,0 +1,20 @@
+aside#menu.c-menu(aria-label="Mobile navigation menu")
+  .o-container.c-menu__inner
+    .c-menu__top
+      a.c-menu__logo(href="#top", aria-label="Nothing home")
+        img.c-menu__logo-img(
+          src="/src/assets/icons/logo.svg",
+          alt="NOTHING (R)",
+          width="172",
+          height="24"
+        )
+      label.c-menu__close(for="menu-toggle", role="button", tabindex="0", aria-label="Close menu")
+        +icon-close("c-menu__icon")
+    nav.c-menu__nav(aria-label="Primary navigation")
+      ul.c-menu__list
+        each item in data.nav
+          li.c-menu__item
+            a.c-menu__link(href=item.href)= item.label
+    .c-menu__footer
+      a.c-menu__phone(href=data.phone.href)= data.phone.display
+      a.c-menu__cta(href=data.phone.href) Call to order

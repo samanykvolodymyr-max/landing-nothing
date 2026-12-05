@@ -1,0 +1,20 @@
+header.c-header
+  .o-container.c-header__inner
+    a.c-header__logo(href="#top", aria-label="Nothing home")
+      img.c-header__logo-img(
+        src="/src/assets/icons/logo.svg",
+        alt="NOTHING (R)",
+        width="172",
+        height="24"
+      )
+    .c-header__actions
+      a.c-header__phone(href=data.phone.href, aria-label="Call us: +1 234 555-55-55")
+        span.c-header__phone-number= data.phone.display
+        +icon-phone("c-header__icon")
+      label.c-header__burger(
+        for="menu-toggle",
+        role="button",
+        tabindex="0",
+        aria-label="Open menu"
+      )
+        +icon-burger("c-header__icon")

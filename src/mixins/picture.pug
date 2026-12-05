@@ -1,0 +1,24 @@
+mixin picture(name, alt, className = "", eager = false, width = 800, height = 800)
+  picture
+    source(
+      type="image/avif",
+      srcset=`/src/assets/images/${name}-400.avif 400w, /src/assets/images/${name}-800.avif 800w`,
+      sizes="(max-width: 743px) 100vw, (max-width: 1259px) 50vw, 800px"
+    )
+    source(
+      type="image/webp",
+      srcset=`/src/assets/images/${name}-400.webp 400w, /src/assets/images/${name}-800.webp 800w`,
+      sizes="(max-width: 743px) 100vw, (max-width: 1259px) 50vw, 800px"
+    )
+    img(
+      class=className,
+      src=`/src/assets/images/${name}-800.jpg`,
+      srcset=`/src/assets/images/${name}-400.jpg 400w, /src/assets/images/${name}-800.jpg 800w`,
+      sizes="(max-width: 743px) 100vw, (max-width: 1259px) 50vw, 800px",
+      alt=alt,
+      width=width,
+      height=height,
+      loading=eager ? "eager" : "lazy",
+      fetchpriority=eager ? "high" : null,
+      decoding="async"
+    )

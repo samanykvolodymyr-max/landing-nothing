@@ -1,0 +1,112 @@
+extends ../layouts/base.pug
+include ../mixins/picture.pug
+include ../mixins/icons.pug
+
+block content
+  input#menu-toggle.c-page__menu-state.u-visually-hidden(type="checkbox", aria-hidden="true")
+  include ../includes/header.pug
+  include ../includes/menu.pug
+
+  main.c-main
+    section.c-hero
+      +picture("hero", "Woman holding Nothing Phone (1)", "c-hero__bg", true, 1260, 720)
+      .o-container.c-hero__inner
+        h1.c-hero__title
+          | Bring joy back
+          br
+          | to the everyday
+
+    section#recommended.c-recommended
+      .o-container
+        h2.c-section-title.c-recommended__heading Recommended
+        .c-recommended__grid
+          each product in data.recommended
+            article.c-product-card.c-recommended__item
+              .c-product-card__media
+                +picture(product.image, product.title, "c-product-card__img", false, 400, 400)
+              h3.c-product-card__title= product.title
+              p.c-product-card__desc= product.description
+              p.c-product-card__price= product.price
+
+    section#categories.c-categories
+      .o-container
+        h2.c-section-title.c-categories__heading
+          | Browse Nothing
+          br
+          | products by category
+        .c-categories__list
+          each category in data.categories
+            article.c-category.c-categories__item
+              .c-category__gallery
+                each img in category.images
+                  .c-category__photo-wrap
+                    +picture(img.name, img.alt, "c-category__photo", false, 800, 400)
+              h3.c-category__title= category.title
+        .c-categories__action
+          a.c-button.c-button--primary(href="#contact-us") View all
+
+    .c-banner
+      +picture("banner-about", "Nothing Phone hardware detail", "c-banner__img", false, 1260, 460)
+
+    section#about-us.c-about
+      .o-container.c-about__grid
+        h2.c-section-title.c-about__title About us
+        .c-about__content
+          p.c-about__text
+            | We're a London-based tech company on a mission to remove barriers between people and technology.
+          p.c-about__text
+            | To do this, we're crafting intuitive, seamlessly connected products that improve our lives without getting in the way.
+          p.c-about__text
+            | No confusing tech-speak. No silly product names. Just artistry, passion and trust. And products we're proud to share with our friends and family. Simple.
+          p.c-about__text
+            | Because beautiful tech shouldn't be complicated.
+
+    section#contact-us.c-contact
+      .o-container
+        h2.c-section-title.c-contact__heading Contact us
+        .c-contact__grid
+          form.c-form.c-contact__form(action="#contact-us", method="get")
+            .c-form__fields
+              label.u-visually-hidden(for="contact-name") Name
+              input#contact-name.c-form__input(
+                type="text",
+                name="name",
+                placeholder="Name",
+                autocomplete="name",
+                required
+              )
+              label.u-visually-hidden(for="contact-email") Email
+              input#contact-email.c-form__input(
+                type="email",
+                name="email",
+                placeholder="Email",
+                autocomplete="email",
+                required
+              )
+              label.u-visually-hidden(for="contact-message") Message
+              textarea#contact-message.c-form__textarea(
+                name="message",
+                placeholder="Message",
+                rows="4",
+                required
+              )
+            button.c-button.c-button--primary.c-form__submit(type="submit") Send
+
+          address.c-contact__info
+            .c-contact__item
+              p.c-contact__label= data.contacts.phone.label
+              a.c-contact__value(href=data.contacts.phone.href)= data.contacts.phone.value
+            .c-contact__item
+              p.c-contact__label= data.contacts.email.label
+              a.c-contact__value(href=data.contacts.email.href)= data.contacts.email.value
+            .c-contact__item
+              p.c-contact__label= data.contacts.address.label
+              a.c-contact__value(
+                href=data.contacts.address.href,
+                target="_blank",
+                rel="noopener noreferrer"
+              )
+                each line, idx in data.contacts.address.lines
+                  = line
+                  if idx < data.contacts.address.lines.length - 1
+                    br
