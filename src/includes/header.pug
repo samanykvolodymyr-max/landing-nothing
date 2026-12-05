@@ -11,10 +11,6 @@ header.c-header
       a.c-header__phone(href=data.phone.href, aria-label="Call us: +1 234 555-55-55")
         span.c-header__phone-number= data.phone.display
         +icon-phone("c-header__icon")
-      label.c-header__burger(
-        for="menu-toggle",
-        role="button",
-        tabindex="0",
-        aria-label="Open menu"
-      )
+      label.c-header__burger(for="menu-toggle", tabindex="0")
+        span.u-visually-hidden Open menu
         +icon-burger("c-header__icon")
