@@ -64,3 +64,18 @@ npm run optimize:images # генерація AVIF, WebP та fallback JPEG (400w
 ### PageSpeed Insights (Mobile & Desktop)
 - [ ] Додати скріншот Mobile (90–100)
 - [ ] Додати скріншот Desktop (90–100)
+
+## Validation & Quality Assurance
+
+### W3C HTML Validation
+![W3C Validation](docs/screenshots/w3c-validator.png)
+
+### Google PageSpeed Insights
+| Mobile | Desktop |
+| :---: | :---: |
+| ![PageSpeed Mobile](docs/screenshots/pagespeed-mobile.png) | ![PageSpeed Desktop](docs/screenshots/pagespeed-desktop.png) |
+
+### PerfectPixel Responsive Verification
+| Mobile (320px) | Tablet (744px) | Desktop (1260px) |
+| :---: | :---: | :---: |
+| ![PerfectPixel 320px](docs/screenshots/perfectpixel-320.png) | ![PerfectPixel 744px](docs/screenshots/perfectpixel-744.png) | ![PerfectPixel 1260px](docs/screenshots/perfectpixel-1260.png) |
