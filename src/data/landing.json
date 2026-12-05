@@ -1,0 +1,106 @@
+{
+  "nav": [
+    {
+      "label": "Recommended",
+      "href": "#recommended"
+    },
+    {
+      "label": "Categories",
+      "href": "#categories"
+    },
+    {
+      "label": "About us",
+      "href": "#about-us"
+    },
+    {
+      "label": "Contact us",
+      "href": "#contact-us"
+    }
+  ],
+  "phone": {
+    "display": "+1 234 555-55-55",
+    "href": "tel:+12345555555"
+  },
+  "recommended": [
+    {
+      "image": "product-phone-1",
+      "title": "Phone (1)",
+      "description": "Designed with instinct, to bring joy back to the everyday. Through the Glyph Interface, a perfected OS and exceptional dual camera. All startlingly fast.",
+      "price": "$ 499.00"
+    },
+    {
+      "image": "product-ear-2",
+      "title": "Ear (2)",
+      "description": "Perfecting the path from artist to ear. So that music sounds just as it was intended.",
+      "price": "$ 149.00"
+    },
+    {
+      "image": "product-ear-stick",
+      "title": "Ear (stick)",
+      "description": "Tech you can't feel. Leaving just space for sound to come to life. Powered by custom sound technology.",
+      "price": "$ 119.00"
+    }
+  ],
+  "categories": [
+    {
+      "title": "All products",
+      "images": [
+        {
+          "name": "category-all-1",
+          "alt": "Nothing parrots photo"
+        },
+        {
+          "name": "category-all-2",
+          "alt": "Nothing Ear case in hand"
+        }
+      ]
+    },
+    {
+      "title": "Audio",
+      "images": [
+        {
+          "name": "category-audio-1",
+          "alt": "Nothing Ear bud close-up"
+        },
+        {
+          "name": "category-audio-2",
+          "alt": "Nothing Ear stick in hand"
+        }
+      ]
+    },
+    {
+      "title": "Accessories",
+      "images": [
+        {
+          "name": "category-accessories-1",
+          "alt": "Nothing Phone black case"
+        },
+        {
+          "name": "category-accessories-2",
+          "alt": "Nothing Power adapter"
+        }
+      ]
+    }
+  ],
+  "contacts": {
+    "phone": {
+      "label": "Phone",
+      "value": "+1 234 555-55-55",
+      "href": "tel:+12345555555"
+    },
+    "email": {
+      "label": "Email",
+      "value": "hello@nothing.com",
+      "href": "mailto:hello@nothing.com"
+    },
+    "address": {
+      "label": "Address",
+      "lines": [
+        "400 first ave.",
+        "suite 700",
+        "Minneapolis, MN 55401"
+      ],
+      "href": "https://maps.google.com/?q=400+first+ave+suite+700+Minneapolis+MN+55401"
+    }
+  }
+}
