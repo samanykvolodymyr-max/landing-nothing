@@ -1,0 +1,34 @@
+@use '../1-settings/variables' as *;
+@use '../2-tools/mixins' as *;
+
+.c-categories {
+  &__heading {
+    margin-bottom: 48px;
+
+    @include tablet {
+      margin-bottom: 56px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @include tablet {
+      gap: 56px;
+    }
+  }
+
+  &__action {
+    margin-top: 40px;
+
+    @include tablet {
+      margin-top: 56px;
+    }
+
+    @include desktop {
+      max-width: 324px;
+    }
+  }
+}

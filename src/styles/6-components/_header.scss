@@ -1,0 +1,108 @@
+@use '../1-settings/variables' as *;
+@use '../2-tools/mixins' as *;
+
+.c-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+
+    @include tablet {
+      height: 96px;
+    }
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.25s ease;
+
+    @include hover {
+      transform: scale(1.04);
+    }
+  }
+
+  &__logo-img {
+    display: block;
+    width: 130px;
+    height: auto;
+
+    @include tablet {
+      width: 172px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    @include tablet {
+      gap: 32px;
+    }
+  }
+
+  &__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: $color-text-primary;
+  }
+
+  &__phone-number {
+    display: none;
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateX(8px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+
+    @include desktop {
+      display: inline-block;
+    }
+  }
+
+  &__phone:hover &__phone-number,
+  &__phone:focus-visible &__phone-number {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  &__burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: $color-text-primary;
+  }
+
+  &__icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    transition: transform 0.25s ease;
+
+    @include tablet {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  &__burger:hover &__icon {
+    transform: scaleX(0.8);
+  }
+}

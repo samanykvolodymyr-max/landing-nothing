@@ -1,0 +1,20 @@
+@use '../1-settings/variables' as *;
+@use '../2-tools/mixins' as *;
+
+.c-section-title {
+  margin: 0;
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  color: $color-text-primary;
+
+  @include tablet {
+    font-size: 40px;
+  }
+
+  @include desktop {
+    font-size: 48px;
+  }
+}

@@ -1,0 +1,158 @@
+@use '../1-settings/variables' as *;
+@use '../2-tools/mixins' as *;
+
+.c-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: $color-menu-bg;
+  color: $color-text-primary;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(100%);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease;
+
+  &:target {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+
+    @include tablet {
+      height: 96px;
+    }
+  }
+
+  &__logo-img {
+    display: block;
+    width: 130px;
+    height: auto;
+
+    @include tablet {
+      width: 172px;
+    }
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: $color-text-primary;
+  }
+
+  &__icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    transition: transform 0.25s ease;
+
+    @include tablet {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  &__close:hover &__icon {
+    transform: rotate(90deg);
+  }
+
+  &__nav {
+    margin-top: 32px;
+
+    @include tablet {
+      margin-top: 48px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 22px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: $color-text-primary;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: $color-text-primary;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    @include hover {
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  &__phone {
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 27px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: $color-text-primary;
+  }
+
+  &__cta {
+    padding-bottom: 7px;
+    border-bottom: 1px solid $color-text-primary;
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: $color-text-primary;
+  }
+}

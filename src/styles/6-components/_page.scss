@@ -1,0 +1,31 @@
+@use '../1-settings/variables' as *;
+@use '../2-tools/mixins' as *;
+
+.c-page {
+  background-color: $color-bg;
+  color: $color-text-primary;
+  font-family: $font-mono;
+  overflow-x: hidden;
+
+  &:has(.c-page__menu-state:checked) {
+    overflow: hidden;
+  }
+
+  &__menu-state:checked ~ .c-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+}
+
+.c-main {
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+  padding-bottom: 96px;
+
+  @include tablet {
+    gap: 120px;
+    padding-bottom: 120px;
+  }
+}

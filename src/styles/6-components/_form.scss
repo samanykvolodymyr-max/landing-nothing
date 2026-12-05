@@ -1,0 +1,56 @@
+@use '../1-settings/variables' as *;
+@use '../2-tools/mixins' as *;
+
+.c-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: $color-surface;
+    font-family: $font-mono;
+    font-size: 14px;
+    line-height: 20px;
+    color: $color-text-primary;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+
+    @include hover {
+      border-color: $color-border;
+    }
+
+    &:not(:placeholder-shown) {
+      border-color: $color-border;
+    }
+
+    &:focus-visible {
+      border-color: $color-text-primary;
+      outline: none;
+    }
+
+    &:user-invalid {
+      border-color: #c93b2b;
+    }
+  }
+
+  &__textarea {
+    min-height: 148px;
+    resize: vertical;
+  }
+}
